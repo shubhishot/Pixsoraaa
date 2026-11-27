@@ -62,12 +62,12 @@ function renderSession(session) {
         currentUserId = user.id;
         // immediate fallback; upgraded to profile username once fetched
         setStatus(`Signed in as ${user.email || user.id}`);
-        logoutBtn.hidden = false;
+        if (logoutBtn) logoutBtn.hidden = false;
         refreshProfile(user);
     } else {
         currentUserId = null;
         setStatus('Not signed in.');
-        logoutBtn.hidden = true;
+        if (logoutBtn) logoutBtn.hidden = true;
         clearProfile();
     }
 }
