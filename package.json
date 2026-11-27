@@ -1,0 +1,19 @@
+{
+    "name": "pixsaar-website",
+    "version": "1.0.0",
+    "description": "Static PIXSAAR website with Supabase email authentication and rooms.",
+    "private": true,
+    "type": "module",
+    "scripts": {
+        "build:auth": "esbuild auth.js --bundle --format=iife --outfile=auth.bundle.js",
+        "build:app": "esbuild app.js --bundle --format=iife --outfile=app.bundle.js",
+    "build:ttt": "esbuild ttt-page.js --bundle --format=iife --outfile=ttt.bundle.js",
+        "build": "npm run build:app && npm run build:ttt"
+    },
+    "dependencies": {
+        "@supabase/supabase-js": "latest"
+    },
+    "devDependencies": {
+        "esbuild": "latest"
+    }
+}

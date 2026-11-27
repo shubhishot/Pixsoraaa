@@ -1,0 +1,12 @@
+node_modules/
+npm-debug.log*
+
+# env / secrets — never commit secrets or service-role keys
+.env
+.env.*
+!.env.example
+*.local
+
+# built bundles (run `npm run build`)
+auth.bundle.js
+app.bundle.js

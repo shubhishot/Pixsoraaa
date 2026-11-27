@@ -1,0 +1,192 @@
+/* ------------------------------------------------------------
+   Minimal styling for the standalone auth section.
+   Does NOT alter or redesign existing site styles; scoped to .auth
+   and uses the landing page's existing CSS variables.
+   ------------------------------------------------------------ */
+
+.auth {
+    position: relative;
+    z-index: 1;
+    max-width: 460px;
+    margin: 0 auto;
+    padding: 1rem 1.5rem 6rem;
+}
+
+.auth-panel {
+    background: rgba(255, 255, 255, 0.78);
+    border: 1px solid var(--line, rgba(28, 45, 70, 0.11));
+    border-radius: 20px;
+    padding: 1.5rem;
+    box-shadow: 0 12px 30px rgba(30, 45, 70, 0.07);
+    backdrop-filter: blur(10px);
+    text-align: left;
+}
+
+.auth-panel h2 {
+    margin: 0 0 0.75rem;
+    font-size: 1.4rem;
+    letter-spacing: -0.01em;
+}
+
+.auth-status {
+    margin: 0 0 1rem;
+    padding: 0.6rem 0.8rem;
+    border-radius: 12px;
+    background: rgba(28, 45, 70, 0.05);
+    font-size: 0.9rem;
+    color: var(--ink, #171c25);
+}
+
+.auth-form {
+    display: grid;
+    gap: 0.55rem;
+    padding: 1rem;
+    margin: 0 0 0.9rem;
+    border: 1px solid var(--line, rgba(28, 45, 70, 0.09));
+    border-radius: 14px;
+}
+
+.auth-form h3 {
+    margin: 0 0 0.2rem;
+    font-size: 1.02rem;
+}
+
+.auth-form label {
+    display: grid;
+    gap: 0.3rem;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--muted, #667081);
+}
+
+.auth-form input {
+    font: inherit;
+    font-size: 0.92rem;
+    color: var(--ink, #171c25);
+    background: rgba(255, 255, 255, 0.95);
+    border: 1px solid var(--line, rgba(28, 45, 70, 0.16));
+    border-radius: 10px;
+    padding: 0.6rem 0.7rem;
+}
+
+.auth-form input:focus-visible {
+    outline: 3px solid var(--red-bright, #b00000);
+    outline-offset: 2px;
+    border-color: var(--red-bright, #b00000);
+}
+
+.auth button {
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+    border-radius: 10px;
+    padding: 0.62rem 1rem;
+    border: 2px solid var(--red-bright, #b00000);
+    background: rgba(255, 255, 255, 0.9);
+    color: var(--red-bright, #b00000);
+    transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.auth button:hover:not(:disabled) {
+    background: var(--red-bright, #b00000);
+    color: #fff;
+}
+
+.auth button:active:not(:disabled) { transform: scale(0.98); }
+.auth button:disabled { opacity: 0.5; cursor: not-allowed; }
+.auth button:focus-visible { outline: 3px solid var(--red-bright, #b00000); outline-offset: 3px; }
+
+.auth-logout {
+    width: 100%;
+    margin-top: 0.3rem;
+}
+
+.auth-message {
+    min-height: 1.2rem;
+    margin: 0.9rem 0 0;
+    font-size: 0.88rem;
+    line-height: 1.45;
+    color: var(--muted, #667081);
+}
+
+.auth-message[data-kind="success"] { color: #0a7a4f; }
+.auth-message[data-kind="error"] { color: var(--red-bright, #b00000); }
+.auth-message[data-kind="info"] { color: var(--muted, #667081); }
+
+@media (prefers-reduced-motion: reduce) {
+    .auth button { transition-duration: 0.01ms !important; }
+}
+
+/* ---------- profile menu (appended; scoped; no redesign) ---------- */
+.profile-menu {
+    margin: 0.9rem 0 0;
+    border: 1px solid var(--line, rgba(28, 45, 70, 0.11));
+    border-radius: 14px;
+    padding: 0.7rem 0.9rem;
+    background: rgba(28, 45, 70, 0.04);
+}
+
+.profile-menu[hidden] { display: none; }
+
+.profile-menu > summary {
+    cursor: pointer;
+    font-weight: 700;
+    list-style: none;
+}
+
+.profile-menu > summary::-webkit-details-marker { display: none; }
+
+.profile-menu > summary::before {
+    content: "\25B8";
+    display: inline-block;
+    margin-right: 0.45rem;
+    transition: transform 0.2s ease;
+}
+
+.profile-menu[open] > summary::before { transform: rotate(90deg); }
+
+.profile-display {
+    margin: 0.6rem 0 0.8rem;
+    font-size: 0.9rem;
+    color: var(--ink, #171c25);
+}
+
+.profile-message { margin-top: 0.6rem; }
+
+@media (prefers-reduced-motion: reduce) {
+    .profile-menu > summary::before { transition-duration: 0.01ms !important; }
+}
+/* ---------- top nav ---------- */
+.topnav {
+    position: sticky; top: 0; z-index: 50;
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 1rem; padding: 0.8rem 1.25rem;
+    background: rgba(255,255,255,0.72);
+    backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+    border-bottom: 1px solid rgba(11,26,58,0.1);
+}
+.topnav-left, .topnav-right { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+.glass-btn {
+    appearance: none; font: inherit; font-size: 0.85rem; font-weight: 650;
+    color: #0b1a3a;
+    background: rgba(255,255,255,0.55);
+    border: 1px solid rgba(11,26,58,0.14);
+    border-radius: 12px; padding: 0.55rem 1rem; cursor: pointer;
+    backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+    box-shadow: 0 4px 18px rgba(11,26,58,0.06), inset 0 1px 0 rgba(255,255,255,0.7);
+    transition: transform 0.18s ease, background 0.2s ease, border-color 0.2s ease, box-shadow 0.25s ease;
+}
+.glass-btn:hover { transform: translateY(-2px); background: rgba(255,255,255,0.75); border-color: #1d3a7a; }
+.glass-btn:active { transform: translateY(0) scale(0.96); }
+
+/* ---------- auth modal ---------- */
+.auth-modal { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; padding: 1rem; }
+.auth-modal[hidden] { display: none; }
+.auth-modal-backdrop { position: absolute; inset: 0; background: rgba(11,26,58,0.35); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); }
+.auth-modal-panel { position: relative; z-index: 1; max-width: 480px; width: 100%; max-height: 90vh; overflow: auto; }
+.auth-modal-close { position: absolute; top: 0.5rem; right: 0.75rem; background: transparent; border: 0; font-size: 1.6rem; color: #0b1a3a; cursor: pointer; }
+
+@media (max-width: 560px) {
+    .topnav { flex-direction: column; align-items: stretch; gap: 0.6rem; }
+    .topnav-left, .topnav-right { justify-content: center; }
+}

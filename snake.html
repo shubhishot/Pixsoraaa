@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#070a16">
+    <title>Snake &middot; PIXSAAR</title>
+    <link rel="stylesheet" href="games.css">
+</head>
+<body>
+    <div class="aurora" aria-hidden="true">
+        <span class="blob-a"></span>
+        <span class="blob-b"></span>
+        <span class="blob-c"></span>
+    </div>
+
+    <header class="topbar">
+        <a class="brand" href="index.html"><span class="dot"></span>PIXSAAR</a>
+        <nav class="game-nav" aria-label="Games">
+            <a href="snake.html" class="active" aria-current="page">Snake</a>
+            <a href="tictactoe.html">Tic Tac Toe</a>
+            <a href="blocks.html">Blocks</a>
+        </nav>
+    </header>
+
+    <main class="page">
+        <div class="game-head">
+            <h1>Snake</h1>
+            <p>Eat the glowing fruit, grow longer, and avoid the walls &mdash; and yourself.</p>
+        </div>
+
+        <div class="play-grid">
+            <div class="panel board-wrap">
+                <div class="board-stage" id="snake-stage">
+                    <canvas id="snake-canvas" aria-label="Snake game board" role="img"></canvas>
+                    <div class="board-overlay show" id="snake-overlay">
+                        <div>
+                            <h2 id="snake-overlay-title">Snake</h2>
+                            <p id="snake-overlay-text">Steer with the arrow keys, WASD, or a swipe.</p>
+                            <button class="btn primary" type="button" id="snake-overlay-btn">Start game</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <aside class="side">
+                <div class="panel stat-grid">
+                    <div class="stat">
+                        <span class="label">Score</span>
+                        <span class="value" id="snake-score">0</span>
+                    </div>
+                    <div class="stat">
+                        <span class="label">Best</span>
+                        <span class="value" id="snake-best">0</span>
+                    </div>
+                    <div class="stat">
+                        <span class="label">Length</span>
+                        <span class="value" id="snake-length">3</span>
+                    </div>
+                    <div class="stat">
+                        <span class="label">Level</span>
+                        <span class="value" id="snake-level">1</span>
+                    </div>
+                </div>
+
+                <div class="panel side-card">
+                    <h3>Setup</h3>
+                    <label class="field">
+                        <span>Difficulty</span>
+                        <select id="snake-speed">
+                            <option value="easy">Easy</option>
+                            <option value="normal" selected>Normal</option>
+                            <option value="hard">Hard</option>
+                            <option value="insane">Insane</option>
+                        </select>
+                    </label>
+                    <div class="side-actions">
+                        <button class="btn primary" type="button" id="snake-start">Start game</button>
+                        <button class="btn ghost" type="button" id="snake-restart">Restart</button>
+                    </div>
+                </div>
+
+                <div class="panel side-card">
+                    <h3>Controls</h3>
+                    <p class="mini"><kbd>&larr;</kbd> <kbd>&uarr;</kbd> <kbd>&darr;</kbd> <kbd>&rarr;</kbd> or <kbd>WASD</kbd> to steer &middot; <kbd>Space</kbd> to pause. On mobile, swipe the board or use the pad below.</p>
+                    <div class="dpad">
+                        <button type="button" class="up" data-dir="up" aria-label="Move up">&#9650;</button>
+                        <button type="button" class="left" data-dir="left" aria-label="Move left">&#9664;</button>
+                        <button type="button" class="down" data-dir="down" aria-label="Move down">&#9660;</button>
+                        <button type="button" class="right" data-dir="right" aria-label="Move right">&#9654;</button>
+                    </div>
+                </div>
+            </aside>
+        </div>
+    </main>
+
+    <script src="snake.js"></script>
+</body>
+</html>

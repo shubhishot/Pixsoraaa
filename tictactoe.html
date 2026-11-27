@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#070a16">
+    <title>Tic Tac Toe &middot; PIXSAAR</title>
+    <link rel="stylesheet" href="games.css">
+</head>
+<body>
+    <div class="aurora" aria-hidden="true">
+        <span class="blob-a"></span>
+        <span class="blob-b"></span>
+        <span class="blob-c"></span>
+    </div>
+
+    <header class="topbar">
+        <a class="brand" href="index.html"><span class="dot"></span>PIXSAAR</a>
+        <nav class="game-nav" aria-label="Games">
+            <a href="snake.html">Snake</a>
+            <a href="tictactoe.html" class="active" aria-current="page">Tic Tac Toe</a>
+            <a href="blocks.html">Blocks</a>
+        </nav>
+    </header>
+
+    <main class="page">
+        <div class="game-head">
+            <h1>Tic Tac Toe</h1>
+            <p>Three in a row wins. Take on the computer or share the board with a friend.</p>
+        </div>
+
+        <div class="ttt-layout">
+            <div class="panel board-wrap">
+                <div class="ttt-board" id="ttt-board" role="grid" aria-label="Tic tac toe board">
+                    <button type="button" class="ttt-cell" data-index="0" role="gridcell" aria-label="Top left"></button>
+                    <button type="button" class="ttt-cell" data-index="1" role="gridcell" aria-label="Top middle"></button>
+                    <button type="button" class="ttt-cell" data-index="2" role="gridcell" aria-label="Top right"></button>
+                    <button type="button" class="ttt-cell" data-index="3" role="gridcell" aria-label="Middle left"></button>
+                    <button type="button" class="ttt-cell" data-index="4" role="gridcell" aria-label="Center"></button>
+                    <button type="button" class="ttt-cell" data-index="5" role="gridcell" aria-label="Middle right"></button>
+                    <button type="button" class="ttt-cell" data-index="6" role="gridcell" aria-label="Bottom left"></button>
+                    <button type="button" class="ttt-cell" data-index="7" role="gridcell" aria-label="Bottom middle"></button>
+                    <button type="button" class="ttt-cell" data-index="8" role="gridcell" aria-label="Bottom right"></button>
+                </div>
+            </div>
+
+            <aside class="side">
+                <div class="panel side-card">
+                    <div class="status-pill" id="ttt-status" aria-live="polite">X to move</div>
+
+                    <div class="segmented" id="ttt-mode" role="group" aria-label="Game mode">
+                        <button type="button" data-mode="cpu" class="active">vs Computer</button>
+                        <button type="button" data-mode="pvp">2 Players</button>
+                        <button type="button" data-mode="mp">VS Multiplayer</button>
+                        <button type="button" data-mode="room">Room Match</button>
+                    </div>
+
+                    <div class="segmented" id="ttt-difficulty" role="group" aria-label="Computer difficulty">
+                        <button type="button" data-level="easy">Easy</button>
+                        <button type="button" data-level="medium">Medium</button>
+                        <button type="button" data-level="hard" class="active">Hard</button>
+                    </div>
+
+                    <div class="score-row">
+                        <div class="stat">
+                            <span class="label">X wins</span>
+                            <span class="value" id="ttt-score-x">0</span>
+                        </div>
+                        <div class="stat">
+                            <span class="label">Draws</span>
+                            <span class="value" id="ttt-score-d">0</span>
+                        </div>
+                        <div class="stat">
+                            <span class="label">O wins</span>
+                            <span class="value" id="ttt-score-o">0</span>
+                        </div>
+                    </div>
+
+                    <div class="ttt-controls">
+                        <button class="btn primary" type="button" id="ttt-new">New round</button>
+                        <button class="btn ghost" type="button" id="ttt-reset">Reset scores</button>
+                    </div>
+                </div>
+
+                <div class="panel side-card">
+                    <h3>How to play</h3>
+                    <p class="mini">Players take turns placing <strong>X</strong> and <strong>O</strong>. Line up three of your marks in a row, column, or diagonal to win. The computer plays as <strong>O</strong>.</p>
+                </div>
+                <div class="panel side-card" id="ttt-room-panel" hidden>
+                    <h3>Room Match</h3>
+                    <p class="mini" id="ttt-room-info">Loading room…</p>
+                    <p class="mini" id="ttt-room-players">
+                        <span><span class="who x">X</span>: <span id="ttt-room-xname">—</span></span>
+                        &nbsp;
+                        <span><span class="who o">O</span>: <span id="ttt-room-oname">—</span></span>
+                    </p>
+                    <div class="ttt-board" id="ttt-room-board" role="grid">
+                        <button type="button" class="ttt-cell" data-index="0"></button>
+                        <button type="button" class="ttt-cell" data-index="1"></button>
+                        <button type="button" class="ttt-cell" data-index="2"></button>
+                        <button type="button" class="ttt-cell" data-index="3"></button>
+                        <button type="button" class="ttt-cell" data-index="4"></button>
+                        <button type="button" class="ttt-cell" data-index="5"></button>
+                        <button type="button" class="ttt-cell" data-index="6"></button>
+                        <button type="button" class="ttt-cell" data-index="7"></button>
+                        <button type="button" class="ttt-cell" data-index="8"></button>
+                    </div>
+                    <p id="ttt-room-status" class="mini" role="status" aria-live="polite">Start a game</p>
+                    <div class="ttt-controls">
+                        <button class="btn primary" type="button" id="ttt-room-start">Start / Rematch</button>
+                    </div>
+                </div>
+
+                <div class="panel side-card" id="ttt-room-chat" hidden>
+                    <h3>Room Chat</h3>
+                    <div id="ttt-room-messages" class="room-chat-list" role="log" aria-live="polite" aria-relevant="additions"></div>
+                    <p id="ttt-room-chat-status" class="room-chat-status" role="status" aria-live="polite"></p>
+                    <form id="ttt-room-chat-form" class="room-chat-form" novalidate>
+                        <input type="text" id="ttt-room-chat-input" name="message" autocomplete="off" maxlength="1000" aria-label="Message" placeholder="Write a message&hellip;">
+                        <button type="submit" id="ttt-room-chat-send">Send</button>
+                    </form>
+                </div>
+
+            </aside>
+        </div>
+    </main>
+
+    <script src="tictactoe.js"></script>
+    <script src="ttt.bundle.js"></script>
+</body>
+</html>

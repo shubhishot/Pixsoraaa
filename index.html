@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f4f7fb">
+    <title>Welcome to PIXSAAR</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="auth.css">
+    <link rel="stylesheet" href="rooms.css?v=4">
+</head>
+<body>
+    <div class="aurora" aria-hidden="true">
+        <span class="blob-a"></span>
+        <span class="blob-b"></span>
+        <span class="blob-c"></span>
+    </div>
+
+    <canvas id="particles" aria-hidden="true"></canvas>
+    <div class="cursor-glow" aria-hidden="true"></div>
+
+    <header class="topnav">
+        <div class="topnav-left">
+            <button type="button" class="glass-btn" id="nav-create-room">Create Room</button>
+            <button type="button" class="glass-btn" id="nav-random-chat">Random Chat</button>
+        </div>
+        <div class="topnav-right" id="topnav-auth">
+            <a class="glass-btn" href="signup.html">Sign Up</a>
+            <a class="glass-btn" href="login.html">Log In</a>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="orbit" aria-hidden="true">
+                <span class="ring ring-a"></span>
+                <span class="ring ring-b"></span>
+            </div>
+            <h1 data-text="Welcome to PIXSAAR">Welcome to PIXSAAR</h1>
+            <p class="hint">Move your cursor &middot; click the button</p>
+            <button id="magic" type="button">Click me</button>
+            <a class="hero-link" href="#games">Play the games &darr;</a>
+        </section>
+
+        <section class="games" id="games">
+            <h2>Play a game</h2>
+            <p class="games-sub">Three tiny arcade classics, built from scratch.</p>
+
+            <div class="game-cards">
+                <a class="game-card" href="snake.html">
+                    <span class="card-icon" aria-hidden="true">&#128013;</span>
+                    <h3>Snake</h3>
+                    <p>Eat the fruit, grow longer, and don&rsquo;t bite yourself.</p>
+                    <span class="card-cta">Play Snake &rarr;</span>
+                </a>
+
+                <a class="game-card" href="tictactoe.html">
+                    <span class="card-icon" aria-hidden="true">&#10060;</span>
+                    <h3>Tic Tac Toe</h3>
+                    <p>Line up three in a row against the computer or a friend.</p>
+                    <span class="card-cta">Play Tic Tac Toe &rarr;</span>
+                </a>
+
+                <a class="game-card" href="blocks.html">
+                    <span class="card-icon" aria-hidden="true">&#129521;</span>
+                    <h3>Blocks</h3>
+                    <p>Stack falling pieces and clear rows before you top out.</p>
+                    <span class="card-cta">Play Blocks &rarr;</span>
+                </a>
+            </div>
+        </section>
+
+        <section class="rooms" id="rooms" aria-labelledby="rooms-title">
+            <div class="rooms-panel">
+                <h2 id="rooms-title">Rooms</h2>
+                <p class="rooms-sub">Create a room and share its code, or join with a friend&rsquo;s code.</p>
+
+                <p id="rooms-gate" class="rooms-gate">Log in to create or join a room.</p>
+
+                <div id="rooms-create" class="rooms-create" hidden>
+                    <button type="button" id="room-create-btn" class="rooms-button">Create room</button>
+                </div>
+
+                <form id="room-join-form" class="rooms-join" novalidate hidden>
+                    <h3 class="rooms-join-title">Join room</h3>
+                    <label>Room code
+                        <input type="text" id="room-code-input" name="code" inputmode="text"
+                               autocomplete="off" spellcheck="false" maxlength="6" placeholder="ABC123">
+                    </label>
+                    <button type="submit" id="room-join-btn">Join room</button>
+                </form>
+
+                <div id="room-screen" class="room-screen" hidden>
+                    <div class="room-code-row">
+                        <span class="room-code-label">Room code</span>
+                        <span id="room-screen-code" class="room-code">------</span>
+                        <button type="button" id="room-copy-btn">Copy</button>
+                    </div>
+
+                    <dl class="room-facts">
+                        <dt>Status</dt><dd id="room-screen-status">waiting</dd>
+                        <dt>You are</dt><dd id="room-screen-role">Host</dd>
+                        <dt>Host</dt><dd id="room-screen-host">You</dd>
+                        <dt>Guest</dt><dd id="room-screen-guest">&mdash;</dd>
+                    </dl>
+
+                    <div class="room-online-block">
+                        <h3 class="room-online-title">Online</h3>
+                        <div id="room-online" class="room-online" aria-live="polite"></div>
+                    </div>
+
+                    <div class="room-actions">
+                        <button type="button" id="room-reload-btn">Refresh</button>
+                        <button type="button" id="room-close-btn" hidden>Close room</button>
+                        <button type="button" id="room-leave-btn" hidden>Leave</button>
+                        <button type="button" id="room-start-match">Start Match</button>
+                    </div>
+
+                    <div class="room-chat" id="room-chat">
+                        <h3 class="room-chat-title">Chat</h3>
+                        <div id="room-messages" class="room-chat-list" role="log" aria-live="polite" aria-relevant="additions"></div>
+                        <p id="room-chat-status" class="room-chat-status" role="status" aria-live="polite"></p>
+                        <form id="room-chat-form" class="room-chat-form" novalidate>
+                            <input type="text" id="room-chat-input" name="message" autocomplete="off"
+                                   maxlength="1000" aria-label="Message" placeholder="Write a message&hellip;">
+                            <button type="submit" id="room-chat-send">Send</button>
+                        </form>
+                    </div>
+                </div>
+
+                <p id="rooms-message" class="rooms-message" role="status" aria-live="polite"></p>
+            </div>
+        </section>
+
+        <section class="rooms" id="online-players" aria-labelledby="op-title">
+            <div class="rooms-panel">
+                <h2 id="op-title">Online Players</h2>
+                <p class="rooms-sub">See who is online and invite them to play Tic Tac Toe.</p>
+                <p id="op-status" class="rooms-message" role="status" aria-live="polite"></p>
+                <div id="op-invites"></div>
+                <div id="op-list" class="op-list">Log in to see online players.</div>
+            </div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+    <script src="app.bundle.js?v=4"></script>
+</body>
+</html>
